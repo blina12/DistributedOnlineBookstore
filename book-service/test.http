@@ -1,4 +1,42 @@
-POST http://localhost:8082/api/books
+### Admin Login
+POST http://localhost:8081/api/auth/login
 Content-Type: application/json
 
-{"title": "1984", "author": "George Orwell", "isbn": "9780451524935", "category": "Fiction", "price": 12.99}
+{
+  "email": "admin@bookstore.com",
+  "password": "VENDOS_PASSWORDIN_TEND"
+}
+
+> {%
+    client.global.set("adminToken", response.body.token);
+%}
+
+### Create Book
+POST http://localhost:8082/api/books
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "title": "Clean Code",
+  "author": "Robert Martin",
+  "isbn": "9780132350884",
+  "category": "Programming",
+  "price": 25.99,
+  "stock": 10
+}
+
+### Get All Books
+GET http://localhost:8082/api/books
+
+### Search Book
+GET http://localhost:8082/api/books?search=Clean
+
+### Get Book
+GET http://localhost:8082/api/books/1
+
+### Reserve Book
+POST http://localhost:8082/api/books/1/reserve?quantity=2
+Authorization: Bearer {{adminToken}}
+
+### Check Stock
+GET http://localhost:8082/api/books/1
